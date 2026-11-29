@@ -1,0 +1,102 @@
+
+#include <stdio.h>
+
+typedef struct {
+    int id;
+    int count;
+} Item;
+
+int find(const Item a[], int n, int id) {
+    for (int i = 0; i < n; i++) {
+        if (a[i].id == id) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+void printList(const Item a[], int n) {
+    printf("\nList:\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%d %d\n", a[i].id, a[i].count);
+    }
+}
+
+int main(void) {
+    Item a[] = {
+        {101, 3},
+        {205, 8},
+        {310, 0}
+    };
+
+    int n = 3;
+    int command;
+
+    for (;;) {
+        printf("\n1 List | 2 Find | 3 Change | 0 Exit\n");
+
+        if (scanf("%d", &command) != 1) {
+            printf("Input error\n");
+            return 1;
+        }
+
+        if (command == 0) {
+            break;
+        }
+
+        if (command == 1) {
+            printList(a, n);
+        }
+        else if (command == 2) {
+            int id;
+
+            printf("Enter ID: ");
+
+            if (scanf("%d", &id) != 1) {
+                printf("Input error\n");
+                return 1;
+            }
+
+            int k = find(a, n, id);
+
+            if (k < 0) {
+                puts("Not found");
+            }
+            else {
+                printf("Count = %d\n", a[k].count);
+            }
+        }
+        else if (command == 3) {
+            int id;
+            int newCount;
+
+            printf("Enter ID and new count: ");
+
+            if (scanf("%d %d", &id, &newCount) != 2) {
+                printf("Input error\n");
+                return 1;
+            }
+
+            int k = find(a, n, id);
+
+            if (k < 0) {
+                puts("Not found");
+            }
+            else if (newCount < 0 || newCount > 1000) {
+                puts("Invalid count");
+            }
+            else {
+                a[k].count = newCount;
+                puts("Updated successfully");
+                printList(a, n);
+            }
+        }
+        else {
+            puts("Unknown command");
+        }
+    }
+
+    return 0;
+}
