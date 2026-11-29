@@ -1,0 +1,88 @@
+
+TEST 1 - Show list
+
+Input:
+1
+0
+
+Expected output:
+101 3
+205 8
+310 0
+
+TEST 2 - Find existing ID
+
+Input:
+2
+205
+0
+
+Expected output:
+Count = 8
+
+TEST 3 - Find unknown ID
+
+Input:
+2
+999
+0
+
+Expected output:
+Not found
+
+TEST 4 - Unknown command
+
+Input:
+9
+0
+
+Expected output:
+Unknown command
+
+TEST 5 - Change count successfully
+
+Input:
+3
+205 12
+1
+0
+
+Expected output:
+Updated successfully
+205 12
+
+TEST 6 - Invalid negative count
+
+Input:
+3
+205 -1
+1
+0
+
+Expected output:
+Invalid count
+205 8
+
+TEST 7 - Invalid count above 1000
+
+Input:
+3
+205 1001
+1
+0
+
+Expected output:
+Invalid count
+205 8
+
+TEST 8 - Unknown ID during update
+
+Input:
+3
+999 15
+1
+0
+
+Expected output:
+Not found
+Original array remains unchanged.
